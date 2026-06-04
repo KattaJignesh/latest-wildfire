@@ -38,9 +38,8 @@ from services.ai_report   import generate_incident_report, generate_executive_su
 from utils.map_builder    import build_map
 from utils.risk_utils     import RISK_COLOURS
 
-import anthropic as _ant_check
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 # ---------------------------------------------------------------------------
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.urandom(24)
@@ -82,7 +81,7 @@ def _refresh_data() -> None:
             sources["ndvi"]    = df["ndvi_source"].iloc[0] if "ndvi_source" in df.columns else "unknown"
             sources["terrain"] = df["terrain_source"].iloc[0] if "terrain_source" in df.columns else "unknown"
             sources["ml_model"] = "trained_gbm" if _is_ml_model_loaded() else "physics_formula"
-            sources["ai_reports"] = "claude_api" if ANTHROPIC_API_KEY else "template"
+            sources["ai_reports"] = "gemini_api" if GEMINI_API_KEY else "template"
         _cache["data_sources"] = sources
 
         print(f"[app] Cache updated: {len(df)} hotspots. Sources: {sources}")
